@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interactive Block Diagram Canvas</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f6f7f9; margin:0; padding:20px; }
+    h1 { margin-bottom: 6px; }
+    .toolbar { display:flex; gap:10px; margin-bottom: 12px; }
+    input, button, textarea { padding:8px; }
+    button { cursor:pointer; }
+    .grid { display:grid; grid-template-columns: repeat(5, 1fr); gap:12px; }
+    .block { background:#fff; border:1px solid #ddd; border-radius:10px; padding:10px; }
+    .block h3 { margin:0 0 6px 0; font-size:14px; display:flex; justify-content:space-between; align-items:center; }
+    .block textarea { width:100%; height:70px; }
+    .hint { font-size:11px; color:#888; text-align:center; margin-top:6px; }
+    .footer { margin-top:20px; }
+    pre { background:#111; color:#0f0; padding:10px; max-height:260px; overflow:auto; }
+  </style>
+</head>
+<body>
+  <h1>Interactive Block Diagram Canvas</h1>
+
+  <div class="toolbar">
+    <input id="prompt" style="flex:1" placeholder="Describe the electronics product..." />
+    <button onclick="generate()">Generate</button>
+    <button onclick="addBlock()">+ Add Block</button>
+    <button onclick="exportJSON()">Export JSON</button>
+  </div>
+
+  <div id="blocks" class="grid"></div>
+
+  <div class="footer">
+    <h3>Machine-readable Preview</h3>
+    <pre id="preview">{}</pre>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
